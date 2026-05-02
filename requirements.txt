@@ -1,0 +1,22 @@
+# Core
+python-dotenv==1.1.0
+requests==2.32.3
+beautifulsoup4==4.13.4
+google-genai>=1.73.0
+
+# Web Search (discovery + enrichment)
+ddgs>=7.0.0
+
+# Messaging
+telethon==1.38.1
+
+# NLP
+spacy==3.8.4
+
+# Browser automation (optional — only needed for html_scrape sources)
+# Install separately: pip install playwright && playwright install chromium
+# playwright
+
+# Testing
+pytest==8.3.5
+pytest-cov==6.1.1

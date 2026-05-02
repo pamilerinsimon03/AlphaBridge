@@ -1,0 +1,363 @@
+{
+  "project": "AlphaBridge",
+  "version": "2.0",
+  "global_constraints": {
+    "target_demographic": "Nigeria/Global",
+    "exclude_terms": ["US Only", "SSN required", "EU Only", "Upfront fee", "Pay to work"]
+  },
+  "sources": {
+    "reddit": [
+      {
+        "name": "BeerMoneyGlobal",
+        "url": "https://www.reddit.com/r/beermoneyglobal/new/.json",
+        "type": "api_json",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Global microtasks, apps, and early platform alpha."
+      },
+      {
+        "name": "QualityAssurance",
+        "url": "https://www.reddit.com/r/QualityAssurance/new/.json",
+        "type": "api_json",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Remote testing gigs, specialized QA contracts, beta testing platform discussions."
+      },
+      {
+        "name": "HITsWorthTurkingFor",
+        "url": "https://www.reddit.com/r/HITsWorthTurkingFor/new/.json",
+        "type": "api_json",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "High-pay MTurk tasks and flash opportunities."
+      },
+      {
+        "name": "WorkOnline",
+        "url": "https://www.reddit.com/r/WorkOnline/new/.json",
+        "type": "api_json",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Seasoned remote workers sharing niche platforms before they get popular."
+      },
+      {
+        "name": "SignalIdentification",
+        "url": "https://www.reddit.com/r/signalidentification/new/.json",
+        "type": "api_json",
+        "priority": "low",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Obscure radio protocols and spectrum-based side hustles."
+      },
+      {
+        "name": "DataHoarder",
+        "url": "https://www.reddit.com/r/DataHoarder/new/.json",
+        "type": "api_json",
+        "priority": "low",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Datasets being sold for AI training, data arbitrage, and scraping bounties."
+      },
+      {
+        "name": "Flipping",
+        "url": "https://www.reddit.com/r/Flipping/new/.json",
+        "type": "api_json",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Digital/physical asset flipping, platform arbitrage."
+      },
+      {
+        "name": "BugBounty",
+        "url": "https://www.reddit.com/r/bugbounty/new/.json",
+        "type": "api_json",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Write-ups, new/private program drops, obscure bounty invites."
+      },
+      {
+        "name": "MicroSaaS",
+        "url": "https://www.reddit.com/r/microsaas/new/.json",
+        "type": "api_json",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Founders offering equity/pay for beta testing."
+      },
+      {
+        "name": "RemoteJobs",
+        "url": "https://www.reddit.com/r/RemoteJobs/new/.json",
+        "type": "api_json",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Only filter for direct 'we are hiring' posts globally."
+      }
+    ],
+    "forums": [
+      {
+        "name": "Hacker News",
+        "url": "https://hacker-news.firebaseio.com/v0/newstories.json",
+        "type": "api_json",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Monitor for 'Show HN' beta tests, obscure bug bounties, and decentralized earning."
+      },
+      {
+        "name": "Nairaland - Investment",
+        "url": "https://www.nairaland.com/investment",
+        "type": "html_scrape",
+        "priority": "high",
+        "enabled": true,
+        "rate_limit_ms": 2000,
+        "notes": "Crucial for localized Nigerian alpha, crypto drops, and translated global hustles."
+      },
+      {
+        "name": "Beer Money Forum",
+        "url": "https://www.beermoneyforum.com/",
+        "type": "html_scrape",
+        "priority": "high",
+        "enabled": true,
+        "rate_limit_ms": 2000,
+        "notes": "Global earning methods, tasks, passive income, and underrated platforms."
+      },
+      {
+        "name": "Indie Hackers",
+        "url": "https://www.indiehackers.com/",
+        "type": "html_scrape",
+        "priority": "high",
+        "enabled": true,
+        "rate_limit_ms": 2000,
+        "notes": "Beta testing and early-stage startup gigs offering $50-$200/hr."
+      },
+      {
+        "name": "Digital Point Forums",
+        "url": "https://forums.digitalpoint.com/",
+        "type": "html_scrape",
+        "priority": "medium",
+        "enabled": true,
+        "rate_limit_ms": 2000,
+        "notes": "SEO, affiliate, new monetization vectors, and arbitrage tactics."
+      },
+      {
+        "name": "BlackHatWorld",
+        "url": "https://www.blackhatworld.com/",
+        "type": "html_scrape",
+        "priority": "low",
+        "enabled": true,
+        "rate_limit_ms": 3000,
+        "notes": "Early CPA network launches and underground traffic arbitrage methods."
+      },
+      {
+        "name": "ProductHunt Upcoming",
+        "url": "https://www.producthunt.com/upcoming",
+        "type": "html_scrape",
+        "priority": "medium",
+        "enabled": true,
+        "rate_limit_ms": 2000,
+        "notes": "New platform launches offering early-bird deals and early-adopter monetization."
+      }
+    ],
+    "telegram": [
+      {
+        "name": "Remote Jobs",
+        "handle": "@remotejobss",
+        "type": "telegram_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Dedicated African remote opportunities, annotation gigs, beta programs."
+      },
+      {
+        "name": "Remote Web3, AI, Crypto & Blockchain Jobs",
+        "handle": "@remoteweb3jobs",
+        "type": "telegram_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Remote Web3, AI, Crypto & Blockchain Jobs"
+      },
+      {
+        "name": "Airdrop For All",
+        "handle": "@Airdrop4ll",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Curates early token giveaways and NFT drops."
+      },
+      {
+        "name": "AirdropAlert-com",
+        "handle": "@airdrop_alert_dot_com",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Daily updates on legit crypto airdrops and play-to-earn launches."
+      },
+      {
+        "name": "Crypto Airdrops 🚀💎",
+        "handle": "@cryptoairdrops",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Early-stage token giveaways and referral campaigns."
+      },
+      {
+        "name": "Work in Startups - Remote",
+        "handle": "@Jobs_global_startups",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Remote freelance openings, web3 design, startup beta tests."
+      },
+      {
+        "name": "Workew",
+        "handle": "@workewco",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Remote freelance openings, Developer, Marketing, Design, Writing, Customer Support & More"
+      },
+      {
+        "name": "Hacker News",
+        "handle": "@hacker_news_feed",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Curated Hacker News posts, look for founder call-outs."
+      },
+      {
+        "name": "The Hacker News",
+        "handle": "@thehackernews",
+        "type": "telegram_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 10,
+        "notes": "Curated Hacker News posts, look for founder call-outs."
+      }
+    ],
+    "discord": [
+      {
+        "name": "Hacker101 Discord",
+        "url": "https://discord.com/channels/514337135491416065/514337136044933122",
+        "channel_id": "514337136044933122",
+        "type": "discord_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Real-time collab on new bug bounty programs and global hunts."
+      },
+      {
+        "name": "Hacker101 Blog Posts",
+        "url": "https://discord.com/channels/514337135491416065/1081227963938385952",
+        "channel_id": "1081227963938385952",
+        "type": "discord_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Blog posts from Hacker101"
+      },
+      {
+        "name": "CryptoHub - Cryptic Alpha",
+        "url": "discord.gg/rZyc9fXqfF",
+        "channel_id": "879993545614831676",
+        "type": "discord_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Early NFT mints, DeFi yield strategies, GameFi opportunities from #cryptic-alpha"
+      },
+      {
+        "name": "CryptoHub - News",
+        "url": "discord.gg/rZyc9fXqfF",
+        "channel_id": "826176366466433064",
+        "type": "discord_client",
+        "priority": "medium",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Crypto and NFT news from #crypto-news"
+      },
+      {
+        "name": "CryptoHub - Airdrop Farming",
+        "url": "discord.gg/rZyc9fXqfF",
+        "channel_id": "1177601643139842130",
+        "type": "discord_client",
+        "priority": "high",
+        "enabled": true,
+        "max_items": 15,
+        "notes": "Airdrop farming opportunities from #airdrop-farming"
+      }
+    ],
+    "web_search": [
+      {
+        "name": "Web Discovery — Beta Testing",
+        "type": "web_search",
+        "priority": "high",
+        "enabled": true,
+        "max_results_per_query": 5,
+        "rotate": 3,
+        "queries": [
+          {"q": "beta testing opportunity remote 2026", "region": "wt-wt"},
+          {"q": "new platform beta testers needed", "region": "wt-wt"},
+          {"q": "paid beta testing program launch", "region": "wt-wt"},
+          {"q": "user testing platform hiring worldwide", "region": "wt-wt"}
+        ],
+        "notes": "Discover beta testing opportunities beyond predefined sources."
+      },
+      {
+        "name": "Web Discovery — Crypto & Airdrops",
+        "type": "web_search",
+        "priority": "high",
+        "enabled": true,
+        "max_results_per_query": 5,
+        "rotate": 3,
+        "queries": [
+          {"q": "new crypto airdrop this week 2026", "region": "wt-wt"},
+          {"q": "testnet airdrop launch", "region": "wt-wt"},
+          {"q": "DeFi yield farming new protocol launch", "region": "wt-wt"},
+          {"q": "crypto bounty program new", "region": "wt-wt"}
+        ],
+        "notes": "Catch early-stage crypto opportunities before saturation."
+      },
+      {
+        "name": "Web Discovery — Remote Gigs",
+        "type": "web_search",
+        "priority": "medium",
+        "enabled": true,
+        "max_results_per_query": 5,
+        "rotate": 3,
+        "queries": [
+          {"q": "remote microtask platform launch 2026", "region": "wt-wt"},
+          {"q": "AI training data annotation hiring worldwide", "region": "wt-wt"},
+          {"q": "freelance bug bounty program new launch", "region": "wt-wt"},
+          {"q": "remote work Nigeria opportunities new", "region": "wt-wt"}
+        ],
+        "notes": "Find emerging remote work platforms and gig opportunities."
+      },
+      {
+        "name": "Web Discovery — Niche Arbitrage",
+        "type": "web_search",
+        "priority": "low",
+        "enabled": true,
+        "max_results_per_query": 5,
+        "rotate": 2,
+        "queries": [
+          {"q": "digital arbitrage opportunity 2026", "region": "wt-wt"},
+          {"q": "new micro SaaS early adopter program", "region": "wt-wt"},
+          {"q": "online earning method new platform launch", "region": "wt-wt"}
+        ],
+        "notes": "Catch niche arbitrage and early-adopter monetization vectors."
+      }
+    ]
+  }
+}
