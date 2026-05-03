@@ -55,6 +55,12 @@ _MIGRATIONS: list[list[str]] = [
         "ALTER TABLE opportunities ADD COLUMN Web_Sources TEXT",
         "ALTER TABLE opportunities ADD COLUMN Verification_Status TEXT DEFAULT 'Unverified'",
     ],
+    # v3 - lifecycle timestamps for backlog evaluation and delivery windows
+    [
+        "ALTER TABLE opportunities ADD COLUMN Evaluated_Date TEXT",
+        "ALTER TABLE opportunities ADD COLUMN Delivered_Date TEXT",
+        "CREATE INDEX IF NOT EXISTS idx_evaluated_date ON opportunities (Evaluated_Date)",
+    ],
 ]
 
 

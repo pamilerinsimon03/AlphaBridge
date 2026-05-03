@@ -38,12 +38,15 @@ def _setup_root() -> None:
 
     # ── Rotating file handler (DEBUG and above, 5 MB × 3 backups) ──
     log_file = LOG_DIR / "alphabridge.log"
-    file_h = RotatingFileHandler(
-        str(log_file), maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8"
-    )
-    file_h.setLevel(logging.DEBUG)
-    file_h.setFormatter(fmt)
-    root.addHandler(file_h)
+    try:
+        file_h = RotatingFileHandler(
+            str(log_file), maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8"
+        )
+        file_h.setLevel(logging.DEBUG)
+        file_h.setFormatter(fmt)
+        root.addHandler(file_h)
+    except OSError as exc:
+        root.warning("File logging disabled: %s", exc)
 
     _CONFIGURED = True
 

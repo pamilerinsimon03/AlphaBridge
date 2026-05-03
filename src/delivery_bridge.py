@@ -11,6 +11,7 @@ Improvements over original:
 """
 
 import time
+from datetime import datetime, timezone
 
 import requests
 
@@ -19,6 +20,8 @@ from src.config import (
     DELIVERY_MAX_ITEMS,
     DELIVERY_MAX_SCAM_PROBABILITY,
     DELIVERY_MIN_LUCRATIVE_SCORE,
+    DELIVERY_PROMISING_MAX_SCAM_PROBABILITY,
+    DELIVERY_PROMISING_MIN_LUCRATIVE_SCORE,
     TELEGRAM_BOT_TOKEN,
     TELEGRAM_CHAT_ID,
     TELEGRAM_MAX_MESSAGE_LENGTH,
@@ -96,7 +99,7 @@ def format_digest(opportunities: list) -> str:
                     for i, src_url in enumerate(sources_list[:3], 1):
                         src_text = _escape_mdv2(f"Source {i}")
                         source_links.append(f"[{src_text}]({src_url})")
-                    lines.append(f"📎 {' | '.join(source_links)}")
+                    lines.append(f"📎 {' \\| '.join(source_links)}")
             except (json.JSONDecodeError, TypeError):
                 pass
 
@@ -187,6 +190,8 @@ def send_telegram_message(text: str) -> bool:
                     if resp.status_code == 400 and "parse" in resp.text.lower():
                         log.warning("Retrying chunk %d as plain text…", i + 1)
                         payload["parse_mode"] = ""
+                        # Strip out the escape characters so the plain text is readable
+                        payload["text"] = payload["text"].replace("\\", "")
                         continue
                     break
             except requests.RequestException as exc:
@@ -224,15 +229,20 @@ def deliver_opportunities() -> None:
             WHERE Status = 'Evaluated'
               AND Geo_Viability = 1
               AND Is_Actionable = 1
-              AND Scam_Probability <= ?
-              AND Lucrative_Score >= ?
-              AND First_Seen_Date >= datetime('now', ?)
+              AND Verification_Status != 'Suspicious'
+              AND (
+                    (Scam_Probability <= ? AND Lucrative_Score >= ?)
+                 OR (Scam_Probability <= ? AND Lucrative_Score >= ?)
+              )
+              AND COALESCE(Evaluated_Date, First_Seen_Date) >= datetime('now', ?)
             ORDER BY Lucrative_Score DESC
             LIMIT ?
             """,
             (
                 DELIVERY_MAX_SCAM_PROBABILITY,
                 DELIVERY_MIN_LUCRATIVE_SCORE,
+                DELIVERY_PROMISING_MAX_SCAM_PROBABILITY,
+                DELIVERY_PROMISING_MIN_LUCRATIVE_SCORE,
                 f"-{DELIVERY_LOOKBACK_DAYS} days",
                 DELIVERY_MAX_ITEMS,
             ),
@@ -253,9 +263,9 @@ def deliver_opportunities() -> None:
             for opp in opportunities:
                 try:
                     c.execute(
-                        "UPDATE opportunities SET Status = 'Delivered' "
+                        "UPDATE opportunities SET Status = 'Delivered', Delivered_Date = ? "
                         "WHERE Opportunity_ID = ?",
-                        (opp["Opportunity_ID"],),
+                        (datetime.now(timezone.utc).isoformat(), opp["Opportunity_ID"]),
                     )
                     delivered_count += 1
                 except Exception as exc:
